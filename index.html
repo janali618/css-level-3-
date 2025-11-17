@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nav Bar</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #121212;
+    }
+
+    
+    .navbar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background-color: #ffffff;
+      border-radius: 30px;
+      padding: 15px 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 600px;
+    }
+
+ 
+    .nav-item {
+      position: relative;
+      text-align: center;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-item i {
+      font-size: 26px;
+      display: block;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-item span {
+      display: block;
+      font-size: 14px;
+      color: #007bff;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+
+  
+    .nav-item::after {
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background-color: #007bff;
+      border-radius: 2px;
+      transform: translateX(-50%);
+      transition: width 0.3s ease;
+    }
+
+
+    .nav-item:hover i {
+      transform: translateY(-8px);
+      color: #007bff;
+    }
+
+    .nav-item:hover span {
+      opacity: 1;
+      transform: translateY(4px);
+    }
+
+    .nav-item:hover::after {
+      width: 30px;
+    }
+
+    @media (max-width: 475px) {
+      .navbar {
+        padding: 10px 20px;
+      }
+
+      .nav-item i {
+        font-size: 22px;
+      }
+
+      .nav-item span {
+        font-size: 12px;
+      }
+
+      .nav-label {
+        text-decoration: none !important;
+    }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </div>
+
+    <div class="nav-item">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </div>
+
+    <div class="nav-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Messages</span>
+    </div>
+
+    <div class="nav-item">
+      <i class="fa-solid fa-image"></i>
+      <span>Photos</span>
+    </div>
+
+    <div class="nav-item">
+      <i class="fa-solid fa-gear"></i>
+      <span>Settings</span>
+    </div>
+  </div>
+
+</body>
+</html>
